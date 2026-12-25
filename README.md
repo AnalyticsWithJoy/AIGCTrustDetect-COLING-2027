@@ -1,4 +1,4 @@
-# Task 1 Phase 2: frozen APO prompt with Astra xhigh
+# Task 1 Phase 2: APO-guided LLM detection
 
 This directory contains the source used for the 1,000-record Phase 2 run, the
 frozen prompt, development provenance, and the same technical report supplied
@@ -9,14 +9,19 @@ development history; they do not claim neural inference on Phase 2.
 No datasets, test passages, credentials, or raw API
 logs are included. API audit logs are retained privately for organizer review.
 
-The shared implementation uses the OpenAI-compatible Chat Completions protocol.
+## Method
+
+The submitted detector classifies each passage independently using an LLM and
+a frozen prompt optimized on official training data. The shared implementation
+uses a chat-completions API. Exact model and inference settings are preserved
+in the executable scripts and frozen configuration files.
 Provider/account-specific deployment details are configured at runtime. The
 recorded model is proprietary; API compatibility does not imply open model weights.
 Original execution audit logs remain available privately for organizer review.
 
 ## Setup and reproduce inference
 
-Python 3.10+ and access to an OpenAI-compatible endpoint serving the recorded model are required. A GPU is not
+Python 3.10+ and access to a compatible API endpoint serving the recorded LLM are required. A GPU is not
 needed. API calls incur usage charges. Supply your own OPENAI_API_KEY environment
 variable securely, or pass --key-file /path/to/your/key to the runner.
 
@@ -43,8 +48,8 @@ OPENAI_API_KEY supplies the credential. Never commit credentials or raw request 
 
 The source verifies official train/test SHA-256 hashes and the frozen prompt.
 No test adaptation, retrieval, confidence routing, ensemble or label fallback is
-used. The request specifies model openai.gpt-6.2-astra and reasoning_effort xhigh;
-other generation parameters use provider defaults. Timeout is 180 seconds and
+used. Requests use the exact model and reasoning configuration recorded in the
+source code; other generation parameters use provider defaults. Timeout is 180 seconds and
 SDK retries are disabled. There are at most 32 independent requests in flight.
 
 Provider inference is stochastic and a provider model alias can change. Fresh
@@ -65,8 +70,8 @@ training data and group-disjoint partitions:
 
 These calls can yield a different optimized prompt. Do not replace the supplied
 frozen prompt when reproducing this submission. The historical optimizer used
-provider-default reasoning effort; explicit xhigh was subsequently evaluated on
-training-derived development data and applied to final inference. The saved
+provider-default reasoning effort; the final reasoning configuration was subsequently
+evaluated on training-derived development data and applied to final inference. The saved
 plan records all feedback/selection/holdout indices. Duplicate normalized texts
 are linked into components before group splitting. The selected prompt was
 not changed after held-out evaluation or after opening either test phase.
