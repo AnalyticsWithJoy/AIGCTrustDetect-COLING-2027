@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import zipfile
 
-from oci_task1 import ROOT, MODEL, DEFAULT_KEY, atomic_json, parse_label, read_key, sha
+from api_client import ROOT, MODEL, DEFAULT_KEY, atomic_json, parse_label, read_key, sha
 from task1_phase2_xhigh import EFFORT, EXPECTED, fingerprint, request_for
 
 

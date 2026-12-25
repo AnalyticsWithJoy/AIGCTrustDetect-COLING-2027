@@ -10,7 +10,7 @@ from pathlib import Path
 import time
 
 from openai import AsyncOpenAI
-from oci_task1 import ROOT, BASE_URL, MODEL, DEFAULT_KEY, atomic_json, parse_label, read_key, redact, sha
+from api_client import ROOT, BASE_URL, MODEL, DEFAULT_KEY, atomic_json, parse_label, read_key, redact, sha
 
 EFFORT = 'xhigh'
 EXPECTED = 1000
@@ -38,7 +38,9 @@ def freeze(run):
             optimization['prompt_sha256'] != original['prompt_sha256'] or
             pilot['prompt_sha256'] != original['prompt_sha256']):
         raise ValueError('Frozen prompt provenance mismatch')
-    if original['model'] != MODEL or original['base_url'] != BASE_URL:
+    if not BASE_URL:
+        raise ValueError('Set OPENAI_BASE_URL before inference')
+    if original['model'] != MODEL or original.get('base_url') not in (None, BASE_URL):
         raise ValueError('Frozen model or service differs from the authorized service')
     if pilot['effort'] != EFFORT or evaluated['reasoning_effort'] != EFFORT or evaluated['records'] != len(pilot['indices']):
         raise ValueError('A completed explicit-xhigh development evaluation is required')
@@ -64,7 +66,7 @@ def freeze(run):
     return config
 
 
-from oci_xhigh import collect, load_cache
+from api_xhigh import collect, load_cache
 
 
 def predictions_for(records, responses):

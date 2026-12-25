@@ -1,4 +1,4 @@
-"""Parallel independent Task 1 classification through the user-specified OCI OpenAI API."""
+"""Parallel independent Task 1 classification through the user-specified OpenAI-compatible API."""
 import argparse
 import asyncio
 from datetime import datetime, timezone
@@ -10,9 +10,9 @@ import re
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE_URL = 'https://inference.generativeai.us-ashburn-1.oci.oraclecloud.com/20231130/actions/v1'
+BASE_URL = os.environ.get('OPENAI_BASE_URL', '')
 MODEL = 'openai.gpt-6.2-astra'
-DEFAULT_KEY = Path('/home/jomondal/mywork/topic_mgmt_eval/.secrets/rai_tm_key2')
+DEFAULT_KEY = Path(os.environ.get('OPENAI_API_KEY_FILE', str(Path.home() / '.config/aigctrust/api_key')))
 PROMPT = (
     'Classify the authorship process of the single passage supplied by the user. '
     'Use these exact labels: 0 = human-written text; '
@@ -41,16 +41,18 @@ def atomic_json(path, value):
 
 
 def read_key(path):
-    value = path.read_text().strip() if path.is_file() else os.environ.get('OCI_API_KEY', '')
+    if not BASE_URL:
+        raise ValueError('Set OPENAI_BASE_URL to an OpenAI-compatible endpoint serving the recorded model')
+    value = path.read_text().strip() if path.is_file() else os.environ.get('OPENAI_API_KEY', '')
     if value.startswith('{'):
         obj = json.loads(value)
-        value = next((obj[name] for name in ['OCI_API_KEY', 'api_key', 'key'] if name in obj), '')
-    elif re.match(r'^(export\s+)?OCI_API_KEY\s*=', value):
+        value = next((obj[name] for name in ['OPENAI_API_KEY', 'api_key', 'key'] if name in obj), '')
+    elif re.match(r'^(export\s+)?OPENAI_API_KEY\s*=', value):
         value = value.split('=', 1)[1].strip().strip('"\'')
     elif len(value) >= 2 and value[0] == value[-1] and value[0] in ('"', "'"):
         value = value[1:-1]
     if not isinstance(value, str) or not value or '\n' in value or '\r' in value:
-        raise ValueError('Key file must contain one API key, an OCI_API_KEY assignment, or a supported JSON key field')
+        raise ValueError('Key file must contain one API key, an OPENAI_API_KEY assignment, or a supported JSON key field')
     return value
 
 

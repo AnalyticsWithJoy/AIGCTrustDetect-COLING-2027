@@ -1,6 +1,6 @@
 {
   "model": "openai.gpt-6.2-astra",
-  "base_url": "https://inference.generativeai.us-ashburn-1.oci.oraclecloud.com/20231130/actions/v1",
+  "base_url": null,
   "effort": "xhigh",
   "indices": [
     80,
@@ -395,5 +395,7 @@
   "timeout_seconds": 60,
   "max_retries": 0,
   "workers": 16,
-  "purpose": "Development pilot only; no test access or submission changes"
+  "purpose": "Development pilot only; no test access or submission changes",
+  "endpoint_configuration": "OPENAI_BASE_URL",
+  "publication_note": "Account-specific endpoint omitted from this public copy. Original execution provenance is retained privately for organizer audit."
 }

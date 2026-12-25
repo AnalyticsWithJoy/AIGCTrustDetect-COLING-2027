@@ -5,8 +5,10 @@
   "prompt_sha256": "bad196cb7a308bd4b7517527f2da2492c8818503da2f61c3c5111ed729055409",
   "selection_macro_f1": 0.9276150233306844,
   "model": "openai.gpt-6.2-astra",
-  "base_url": "https://inference.generativeai.us-ashburn-1.oci.oraclecloud.com/20231130/actions/v1",
+  "base_url": null,
   "training_sha256": "621a4648674b1674b5258fe1ec459aa7543291ed0150d6cb12051bcfefa5aa9b",
   "frozen_at_utc": "2026-12-24T08:11:29.133069+00:00",
-  "all_api": true
+  "all_api": true,
+  "endpoint_configuration": "OPENAI_BASE_URL",
+  "publication_note": "Account-specific endpoint omitted from this public copy. Original execution provenance is retained privately for organizer audit."
 }

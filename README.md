@@ -9,11 +9,22 @@ development history; they do not claim neural inference on Phase 2.
 No datasets, test passages, credentials, or raw API
 logs are included. API audit logs are retained privately for organizer review.
 
+The shared implementation uses the OpenAI-compatible Chat Completions protocol.
+Provider/account-specific deployment details are configured at runtime. The
+recorded model is proprietary; API compatibility does not imply open model weights.
+Original execution audit logs remain available privately for organizer review.
+
 ## Setup and reproduce inference
 
-Python 3.10+ and access to the specified OCI model are required. A GPU is not
-needed. API calls incur usage charges. Supply your own OCI_API_KEY environment
+Python 3.10+ and access to an OpenAI-compatible endpoint serving the recorded model are required. A GPU is not
+needed. API calls incur usage charges. Supply your own OPENAI_API_KEY environment
 variable securely, or pass --key-file /path/to/your/key to the runner.
+
+Set OPENAI_BASE_URL to your compatible API base URL and OPENAI_API_KEY securely
+in the environment before inference. Use an endpoint that serves the exact
+recorded model identifier; this identifier may not be available on every service.
+Public metadata omits account-specific endpoint values. New runs record the
+configured endpoint in their private audit logs.
 
 ```bash
 python3 -m venv .venv
@@ -26,10 +37,9 @@ python3 -m venv .venv
 The output is runs/task1-phase2-xhigh/all-test/prediction.json. The runner uses
 only the supplied text for each prediction and logs every request and response.
 Rerunning it checks the frozen configuration and resumes missing responses.
-The supplied verifier also reads OCI_API_KEY to check that the secret was not
-written to logs. The default key-file path in the preserved source refers to the
-original private environment; when that file is absent the environment variable
-is used. Never commit credentials or raw request logs.
+The supplied verifier also reads OPENAI_API_KEY to check that the secret was not
+written to logs. An optional key file can be configured with OPENAI_API_KEY_FILE; otherwise
+OPENAI_API_KEY supplies the credential. Never commit credentials or raw request logs.
 
 The source verifies official train/test SHA-256 hashes and the frozen prompt.
 No test adaptation, retrieval, confidence routing, ensemble or label fallback is

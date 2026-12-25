@@ -11,7 +11,7 @@ import time
 import numpy as np
 from openai import AsyncOpenAI
 from sklearn.metrics import classification_report, confusion_matrix, f1_score
-from oci_task1 import ROOT, BASE_URL, MODEL, DEFAULT_KEY, PROMPT, atomic_json, classify, read_key, redact, sha
+from api_client import ROOT, BASE_URL, MODEL, DEFAULT_KEY, PROMPT, atomic_json, classify, read_key, redact, sha
 from package_submission import package
 
 CONTRACT = (
@@ -252,8 +252,8 @@ async def run_all_test(args):
     optimization = json.loads((run / 'optimization-result.json').read_text())
     if fingerprint(frozen['prompt']) != frozen['prompt_sha256'] or optimization['prompt_sha256'] != frozen['prompt_sha256']:
         raise ValueError('Prompt must be frozen and evaluated before test inference')
-    if frozen['model'] != MODEL or frozen['base_url'] != BASE_URL:
-        raise ValueError('Frozen model/endpoint does not match the requested OCI service')
+    if frozen['model'] != MODEL or frozen.get('base_url') not in (None, BASE_URL):
+        raise ValueError('Frozen model/endpoint does not match the configured API service')
     # This is the first phase allowed to read the official test file.
     records = json.loads(args.test.read_text())
     if len(records) != 3000 or len({row['id'] for row in records}) != 3000:

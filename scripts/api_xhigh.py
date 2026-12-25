@@ -4,7 +4,7 @@ from collections import Counter
 from datetime import datetime, timezone
 import json
 import time
-from oci_task1 import MODEL, atomic_json, parse_label, redact
+from api_client import MODEL, atomic_json, parse_label, redact
 EFFORT = 'xhigh'
 
 def request_for(text, prompt):
