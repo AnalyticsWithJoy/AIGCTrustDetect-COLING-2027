@@ -12,7 +12,7 @@ The hybrid detector combines a fine-tuned XLM-R-large model with the APO-guided 
 
 ## Submitted Phase 2 configuration
 
-The final Phase 2 run uses the frozen APO-guided classifier for every passage, served as openai.gpt-6.2-astra through the OpenAI-compatible Chat Completions endpoint with reasoning_effort="xhigh". All 1,000 submitted labels come directly from successful responses to this configuration. Neural predictions and the hybrid gate are not used to produce these labels. This explicit distinction connects the broader hybrid development approach to the exact inference method documented by the submission audit.
+The final Phase 2 run uses the frozen APO-guided classifier for every passage, served by an LLM through a chat-completions API with reasoning_effort="xhigh". The exact LLM identifier is recorded in the accompanying source code and frozen configuration files. All 1,000 submitted labels come directly from successful responses to this configuration. Neural predictions and the hybrid gate are not used to produce these labels. This explicit distinction connects the broader hybrid development approach to the exact inference method documented by the submission audit.
 
 ## Official data and preprocessing
 
@@ -36,7 +36,7 @@ All 1,000 IDs have successful xhigh responses. There were 1,000 request events a
 
 ## Reproduction
 
-The accompanying public repository materials include the source, frozen prompt, development metadata, download checks, and a README with exact setup and inference commands. Python 3.10+ and openai==2.30.0 are used. The shared implementation uses the OpenAI-compatible Chat Completions protocol with a configurable endpoint. Set OPENAI_BASE_URL to an endpoint serving the exact recorded model and supply OPENAI_API_KEY or a key-file path, download official data with download_data.py, run scripts/task1_phase2_xhigh.py, and then scripts/verify_task1_phase2_xhigh.py. A GPU is not required. Account-specific deployment details are omitted from the public materials and retained in the private execution audit. The model is proprietary; API compatibility does not imply open model weights. Proprietary model availability and stochastic inference limit byte-for-byte reproduction from fresh API calls; the retained audit log provides exact provenance for the original submitted labels.
+The accompanying public repository materials include the source, frozen prompt, development metadata, download checks, and a README with exact setup and inference commands. Python 3.10+ is used; the API client dependency and its pinned version are specified in the repository requirements. Configure the LLM API endpoint and credentials using the environment variables documented in the README. Use an endpoint serving the exact LLM identifier recorded in the source code and frozen configuration. Download official data with download_data.py, run scripts/task1_phase2_xhigh.py, and then scripts/verify_task1_phase2_xhigh.py. A GPU is not required. Account-specific deployment details are omitted from the public materials and retained in the private execution audit. The LLM is proprietary; API compatibility does not imply open model weights. Model availability and stochastic inference limit byte-for-byte reproduction from fresh API calls; the retained audit log provides exact provenance for the original submitted labels.
 
 ## Integrity
 
