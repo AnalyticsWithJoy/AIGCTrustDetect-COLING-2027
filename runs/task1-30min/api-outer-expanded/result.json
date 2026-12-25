@@ -1,0 +1,51 @@
+{
+  "records": 3072,
+  "new_api_records": 2304,
+  "baseline_macro_f1": 0.9686909693681137,
+  "fuller_text_without_api_macro_f1": 0.9696652970201659,
+  "candidate_macro_f1": 0.9758101645911307,
+  "corrected_baseline_errors": 50,
+  "introduced_errors": 28,
+  "api_routed": 236,
+  "paired_group_bootstrap_delta_ci95": [
+    0.0015551014320090513,
+    0.01256313466465466
+  ],
+  "classification_report": {
+    "0": {
+      "precision": 0.9564393939393939,
+      "recall": 0.986328125,
+      "f1-score": 0.9711538461538461,
+      "support": 1024.0
+    },
+    "1": {
+      "precision": 0.9864995178399228,
+      "recall": 0.9990234375,
+      "f1-score": 0.992721979621543,
+      "support": 1024.0
+    },
+    "2": {
+      "precision": 0.9856996935648621,
+      "recall": 0.9423828125,
+      "f1-score": 0.963554667998003,
+      "support": 1024.0
+    },
+    "accuracy": 0.9759114583333334,
+    "macro avg": {
+      "precision": 0.9762128684480595,
+      "recall": 0.9759114583333334,
+      "f1-score": 0.9758101645911307,
+      "support": 3072.0
+    },
+    "weighted avg": {
+      "precision": 0.9762128684480595,
+      "recall": 0.9759114583333334,
+      "f1-score": 0.9758101645911307,
+      "support": 3072.0
+    }
+  },
+  "frozen_sha256": "2b4a0ef84f8660aab7fdb29bbef35bc2b2128929e47bfc127e309f01aed8f037",
+  "settings_changed": false,
+  "official_test_score": null,
+  "note": "Expanded training-derived outer evaluation. This does not establish official test performance."
+}

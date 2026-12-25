@@ -1,0 +1,18 @@
+{
+  "records": 384,
+  "sample": "Balanced subset of inner development; not independent confirmation",
+  "model": "openai.gpt-6.2-astra",
+  "reasoning_effort": "xhigh",
+  "default_api_macro_f1": 0.9662212777831439,
+  "xhigh_api_macro_f1": 0.9688275844525845,
+  "current_ensemble_macro_f1": 0.9921772478446632,
+  "ensemble_with_xhigh_macro_f1": 0.9947916666666666,
+  "ensemble_errors_corrected": 1,
+  "ensemble_errors_introduced": 0,
+  "reasoning_tokens_total": 106474,
+  "mean_latency_seconds": 5.035749547367838,
+  "elapsed_seconds": 131.05456223711371,
+  "official_test_score": null,
+  "submission_changed": false,
+  "limitation": "Single pass and small development sample; defaults comparison uses cached prior responses. No promotion based on this pilot alone."
+}

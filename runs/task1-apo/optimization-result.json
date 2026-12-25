@@ -1,0 +1,11 @@
+{
+  "model": "openai.gpt-6.2-astra",
+  "selected_prompt": "round2-candidate2",
+  "selection_macro_f1": 0.9276150233306844,
+  "heldout_macro_f1": 0.9273626297095898,
+  "baseline_prompt_heldout_macro_f1": 0.8304723669949893,
+  "holdout_examples": 768,
+  "prompt_sha256": "bad196cb7a308bd4b7517527f2da2492c8818503da2f61c3c5111ed729055409",
+  "prompt_changed_after_holdout": false,
+  "official_test_score": null
+}

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.secrets/
+data/task1/train.json
+data/task1/testp2.json
+data/gpu/
+runs/task1-phase2-xhigh/
+runs/task1-apo-rerun/
+submission/

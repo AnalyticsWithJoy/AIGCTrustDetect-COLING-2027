@@ -1,0 +1,21 @@
+{
+  "view_weight": 0.5,
+  "specialist_weight": 0,
+  "router": null,
+  "api_threshold": 0.98,
+  "api_scope": "human_refined",
+  "inner_neural_macro_f1": 0.9752758472463007,
+  "inner_baseline_macro_f1": 0.9714726868918412,
+  "api_selection_records": 1536,
+  "inner_combined_macro_f1": 0.9869652649887842,
+  "inner_baseline_same_api_sample": 0.9746276533834308,
+  "api_prompt_sha256": "bad196cb7a308bd4b7517527f2da2492c8818503da2f61c3c5111ed729055409",
+  "frozen_at_utc": "2026-12-24T11:30:09.167362+00:00",
+  "training_sha256": "621a4648674b1674b5258fe1ec459aa7543291ed0150d6cb12051bcfefa5aa9b",
+  "selection_artifact_sha256": {
+    "runs/task1-30min/tune/specialist.npz": "3d41d9ab092c682d1eda831e03e3a0e9332f1e162239b50f1de047f227622b55",
+    "runs/task1-30min/tune/views.npz": "68ae41fd2094db436dee798805172a308ac84d2b81d7849a75faa78260c8cf3d",
+    "runs/task1-30min/api-inner/result.json": "986d3c094e098a9590f61a4f01750b7187c28d124ad54155e7071a1727c250b4",
+    "runs/task1-30min/plan.json": "5e2cdff8fba2aa06e0de903b1f339e69b75aa34ee5ab57d73e75fa86cc08412f"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "path": "data/task1/testp2.json",
+  "url": "https://github.com/NLP2CT/COLING-2027-Workshop-AIGCTrustDetect/releases/download/task1-phase2-v1/testp2.json",
+  "bytes": 5972423,
+  "sha256": "755e97c91a1feaa4b8bd9215b3c35f1cef3f1e7ba2407e0b26e86c07250f1139",
+  "records": 1000,
+  "fields": [
+    "id",
+    "text"
+  ],
+  "downloaded_at_utc": "2026-12-25T04:00:31.232551+00:00",
+  "official_page": "https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks/track1",
+  "rules_snapshot": "docs/track1-20261225.html"
+}
